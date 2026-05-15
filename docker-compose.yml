@@ -1,0 +1,25 @@
+# Local-dev Postgres only. Run with:
+#   docker compose up -d
+# Stops with:
+#   docker compose down
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ruh-support-agent-pg
+    environment:
+      POSTGRES_USER: ruh
+      POSTGRES_PASSWORD: ruh
+      POSTGRES_DB: ruh_support_agent
+    ports:
+      - "5433:5432"  # 5433 to avoid clashing with any system Postgres
+    volumes:
+      - ruh_support_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ruh -d ruh_support_agent"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  ruh_support_pg:
