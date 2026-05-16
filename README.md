@@ -57,3 +57,6 @@ app/
 - Phase 4: GitHub CI + callback.
 
 See [PRD](../ruh-support-agent-spec/PRD.md) and [TRD](../ruh-support-agent-spec/TRD.md) for the canonical specification.
+
+## Webhook verification
+This line was added by the TEC-10 smoke PR to exercise the github_ci skill.
